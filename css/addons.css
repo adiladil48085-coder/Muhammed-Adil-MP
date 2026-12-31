@@ -1,0 +1,293 @@
+/* ==========================================================================
+   TECH RESCUE — Settings & Profile Add-on Styles
+   (Independent stylesheet: does not modify original HTML smartboards)
+   ========================================================================== */
+
+.tr-addon-tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--border-subtle, #2d3748);
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.tr-addon-tab {
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary, #94a3b8);
+  background: var(--bg-surface, #131720);
+  border: 1px solid var(--border-subtle, #1f2633);
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.tr-addon-tab:hover {
+  color: var(--text-primary, #f1f5f9);
+  border-color: var(--border-strong, #475569);
+}
+
+.tr-addon-tab.active {
+  background: var(--accent, #06b6d4);
+  color: var(--accent-contrast, #041016);
+  border-color: var(--accent, #06b6d4);
+}
+
+.tr-addon-panel {
+  display: none;
+}
+
+.tr-addon-panel.active {
+  display: block;
+}
+
+.tr-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.tr-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tr-field label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-secondary, #94a3b8);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.tr-input, .tr-textarea {
+  width: 100%;
+  padding: 8px 11px;
+  border-radius: 6px;
+  background: var(--bg-input, #0a0d12);
+  border: 1px solid var(--border-strong, #2d3748);
+  color: var(--text-primary, #f1f5f9);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+}
+
+.tr-input:focus, .tr-textarea:focus {
+  border-color: var(--accent, #06b6d4);
+}
+
+.tr-textarea {
+  min-height: 70px;
+  resize: vertical;
+}
+
+.tr-avatar-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--bg-surface, #131720);
+  border: 1px solid var(--border-subtle, #1f2633);
+}
+
+.tr-avatar-preview {
+  width: 68px;
+  height: 68px;
+  min-width: 68px;
+  border-radius: 50%;
+  background: var(--accent-soft, rgba(6, 182, 212, 0.16));
+  border: 2px solid var(--accent, #06b6d4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--accent, #06b6d4);
+}
+
+.tr-avatar-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tr-sidebar-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  background: var(--bg-surface, #131720);
+  border: 1px solid var(--border-subtle, #1f2633);
+  cursor: pointer;
+  transition: border-color 150ms ease;
+}
+
+.tr-sidebar-profile:hover {
+  border-color: var(--accent, #06b6d4);
+}
+
+.tr-sidebar-avatar {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 50%;
+  background: var(--accent-soft, rgba(6, 182, 212, 0.15));
+  color: var(--accent, #06b6d4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 12px;
+  overflow: hidden;
+  border: 1.5px solid var(--accent, #06b6d4);
+}
+
+.tr-sidebar-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sidebar.collapsed .tr-sidebar-profile {
+  justify-content: center;
+  padding: 6px;
+}
+
+.sidebar.collapsed .tr-sidebar-profile-text {
+  display: none;
+}
+
+.tr-sidebar-profile-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tr-sidebar-profile-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary, #f1f5f9);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tr-sidebar-profile-sub {
+  font-size: 10.5px;
+  color: var(--text-muted, #64748b);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tr-shortcut-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--bg-surface, #131720);
+  border: 1px solid var(--border-subtle, #1f2633);
+  margin-bottom: 6px;
+}
+
+.tr-upload-zone {
+  border: 2px dashed var(--border-strong, #334155);
+  border-radius: 10px;
+  padding: 18px;
+  text-align: center;
+  background: var(--bg-surface, #131720);
+  margin-bottom: 14px;
+}
+
+.tr-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.tr-gallery-card {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle, #1f2633);
+  background: var(--bg-surface, #131720);
+}
+
+.tr-gallery-card img {
+  width: 100%;
+  height: 92px;
+  object-fit: cover;
+  display: block;
+}
+
+.tr-gallery-meta {
+  padding: 4px 6px;
+  font-size: 10px;
+  color: var(--text-muted, #64748b);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tr-gallery-del {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.85);
+  color: #f87171;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.tr-toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--accent, #06b6d4);
+  color: var(--accent-contrast, #041016);
+  font-size: 12.5px;
+  font-weight: 700;
+  z-index: 99999;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+  animation: trFadeIn 180ms ease;
+}
+
+@keyframes trFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tr-btn-danger {
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tr-btn-danger:hover {
+  background: rgba(239, 68, 68, 0.28);
+}
