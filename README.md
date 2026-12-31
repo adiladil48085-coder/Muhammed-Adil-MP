@@ -1,56 +1,23 @@
-# TECH RESCUE — Desktop Teaching Dashboard
+# TECH RESCUE — Desktop Teaching Dashboard (Upgraded)
 
-A lightweight, zero-dependency desktop teaching dashboard designed for mobile phone repairing, chip-level electronics, and smartboard classroom presentations.
+An upgraded, GitHub Pages-ready desktop teaching dashboard built on top of the existing **TECH RESCUE** project while keeping all **18 original HTML smartboard files** byte-for-byte untouched inside `materials/`.
 
-All **18 original HTML smartboard files** across **7 categories** are preserved **100% untouched** inside `materials/` and rendered inside an isolated iframe viewer.
+## What's New in This Upgrade
 
-## Features
+- **User Profile Management (`js/profile.js`)**: Upload/change/remove profile photo, edit contact & bio details, stored locally in IndexedDB with explicit local-only privacy notice.
+- **Keyboard Shortcut Manager (`js/shortcuts.js`)**: Add, rebind, enable/disable, search, and reset shortcuts with conflict detection. Never overrides keys inside the iframe.
+- **Dashboard Editor (`js/dashboard-editor.js`)**: Customize hero badge/heading/description, toggle section visibility, and add/remove custom cards.
+- **App Branding (`js/branding.js`)**: Upload/remove logo and favicon, customize app name, subtitle, and browser tab title with live preview.
+- **File Manager (`js/file-manager.js`)**: Drag-and-drop or multi-file upload into IndexedDB, rename, download, and preview (images, PDF, text/code; safe fallback for unsupported formats).
+- **Folder Manager (`js/folder-manager.js`)**: Create, rename, color-code (independent of global themes), and delete custom folders.
+- **Recycle Bin (`js/recycle-bin.js`)**: Soft-delete files, folders, notes, cards, and shortcuts with restore and permanent-delete confirmations.
+- **Personal Notepad (`js/notepad.js`)**: Rich-text formatting, pinning, category/folder tagging, and TXT/HTML export.
+- **Storage Manager (`js/storage-manager.js`)**: Counts, sizes, and browser storage quota estimate.
+- **Recent Activity (`js/activity.js`)**: Timestamped audit trail and toast notifications.
+- **Backup, Restore & GitHub Sync (`js/backup-restore.js`, `js/github-sync.js`)**: Export/import JSON backup bundles, export `materials-updated.json`, and configure optional GitHub repository metadata without storing PATs in browser code.
 
-- **5 Complete Global Themes** (switchable manually in Settings, persisted in LocalStorage):
-  1. Midnight Black (Dark)
-  2. Arctic Light (Light)
-  3. Ocean Blue (Dark)
-  4. Graphite Grey (Dark)
-  5. Soft Sand (Light)
-- **Category-Based Folder Colors**: Independent accent color per category, customizable from Settings.
-- **TV Presentation Mode**: Hides sidebar and toolbar, maximizes the smartboard to full screen, and supports `Esc` exit.
-- **Global Search (`Ctrl+K`)**: Instant search by title, category, or description with highlighting and keyboard navigation.
-- **Favorites & Recently Opened**: Stored locally in the browser.
-- **Browser Refresh & History**: Restores the last opened lesson via URL hash and LocalStorage.
-- **GitHub Pages Ready**: Uses relative paths and a static `materials.json` catalog.
+## GitHub Pages Deployment
 
-## Deploying to GitHub Pages
-
-1. Create a new repository on GitHub (e.g., `tech-rescue-dashboard`).
-2. Upload all files from the `Tech-Rescue/` folder (ensure `index.html` is at the repository root).
-3. Go to **Repository Settings → Pages**.
-4. Under **Source**, select **Deploy from a branch**, choose `main` and `/ (root)`, then click **Save**.
-5. Open the published GitHub Pages URL in your browser, TV, or projector.
-
-## Adding New HTML Files or Categories
-
-1. Place your new HTML file (and any supporting assets) inside `materials/<YOUR CATEGORY>/`.
-2. Open `materials.json` and add an entry under the matching category's `"files"` array (or add a new category object):
-
-```json
-{
-  "id": "charging-04",
-  "title": "USB-C CC Line Explained",
-  "path": "materials/CHARGING SECTION/USB-C CC Line.html",
-  "description": "Type-C configuration channel detection and fast charging negotiation."
-}
-```
-
-3. Commit and push to GitHub. The dashboard will automatically display the new lesson.
-
-## Keyboard Shortcuts
-
-| Action | Shortcut |
-|---|---|
-| Open Global Search | `Ctrl + K` |
-| Dashboard Home | `Ctrl + H` |
-| Collapse / Expand Sidebar | `Ctrl + B` |
-| Previous Lesson | `Alt + Left` |
-| Next Lesson | `Alt + Right` |
-| Browser Fullscreen | `F11` |
-| Exit Presentation / Modal | `Esc` |
+1. Extract `Tech-Rescue-Upgraded.zip` and upload the contents of `Tech-Rescue-Upgraded/` to the root of your GitHub repository.
+2. Enable **GitHub Pages** in **Settings → Pages** (Branch: `main`, Folder: `/ (root)`).
+3. Remember that GitHub Pages is static hosting: local IndexedDB/LocalStorage edits are not auto-pushed to GitHub. Export your backup/config bundle to commit changes manually, or use a backend/GitHub App for automated commits.

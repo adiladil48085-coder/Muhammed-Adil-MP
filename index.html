@@ -12,10 +12,10 @@
     <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
       <div class="sidebar-header">
         <div class="brand" id="brandHome" title="TECH RESCUE Home">
-          <div class="brand-logo" id="sidebarBrandLogo" aria-hidden="true">TR</div>
+          <div class="brand-logo" aria-hidden="true">TR</div>
           <div class="brand-text">
-            <span class="brand-name" id="sidebarBrandName">TECH RESCUE</span>
-            <span class="brand-sub" id="sidebarBrandSub">Desktop Teaching Dashboard</span>
+            <span class="brand-name">TECH RESCUE</span>
+            <span class="brand-sub">Desktop Teaching Dashboard</span>
           </div>
         </div>
         <button type="button" class="icon-btn collapse-btn" id="collapseBtn" title="Collapse Sidebar (Ctrl+B)" aria-label="Collapse Sidebar">
@@ -36,14 +36,6 @@
       </div>
 
       <nav class="sidebar-nav">
-        <button type="button" class="sidebar-profile-mini" id="sidebarProfileBtn" title="Open Profile Settings">
-          <div class="avatar-circle" id="sidebarAvatar">MA</div>
-          <div class="profile-mini-meta">
-            <div class="profile-mini-name" id="sidebarProfileName">Muhammed Adil MP</div>
-            <div class="profile-mini-role" id="sidebarProfileRole">Instructor &bull; Profile</div>
-          </div>
-        </button>
-
         <button type="button" class="nav-item active" id="navHome" title="Dashboard Home (Ctrl+H)">
           <span class="nav-icon">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -67,16 +59,72 @@
           <span class="nav-badge" id="recentCountBadge">0</span>
         </button>
 
-        <div class="nav-section-title">Training Categories</div>
+        <button type="button" class="nav-item" data-view="quick-access" title="Quick Access">
+          <span class="nav-icon">📌</span>
+          <span class="nav-label">Quick Access</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="activity" title="Recent Activity">
+          <span class="nav-icon">🕒</span>
+          <span class="nav-label">Recent Activity</span>
+        </button>
+
+        <div class="nav-section-title">Educational Materials</div>
         <div id="categoryNav"></div>
+
+        <div class="nav-section-title">Personal Tools</div>
+        <button type="button" class="nav-item" data-view="notepad" title="Personal Notepad">
+          <span class="nav-icon">📓</span>
+          <span class="nav-label">Notepad</span>
+        </button>
+
+        <div class="nav-section-title">File Management</div>
+        <button type="button" class="nav-item" data-view="files" title="File Manager">
+          <span class="nav-icon">📄</span>
+          <span class="nav-label">File Manager</span>
+        </button>
+        <button type="button" class="nav-item" data-view="folders" title="Folder Manager">
+          <span class="nav-icon">📁</span>
+          <span class="nav-label">Folder Manager</span>
+        </button>
+        <button type="button" class="nav-item" data-view="recycle" title="Recycle Bin">
+          <span class="nav-icon">🗑️</span>
+          <span class="nav-label">Recycle Bin</span>
+        </button>
+
+        <div class="nav-section-title">Account &amp; Settings</div>
+        <button type="button" class="nav-item" data-view="profile" title="Profile">
+          <span class="nav-icon">👤</span>
+          <span class="nav-label">Profile</span>
+        </button>
+        <button type="button" class="nav-item" data-view="shortcuts" title="Shortcuts">
+          <span class="nav-icon">⌨️</span>
+          <span class="nav-label">Shortcuts</span>
+        </button>
+        <button type="button" class="nav-item" data-view="dashboard-editor" title="Dashboard Editor">
+          <span class="nav-icon">🎛️</span>
+          <span class="nav-label">Dashboard Editor</span>
+        </button>
+        <button type="button" class="nav-item" data-view="branding" title="App Branding">
+          <span class="nav-icon">🏷️</span>
+          <span class="nav-label">App Branding</span>
+        </button>
+        <button type="button" class="nav-item" data-view="backup" title="Backup &amp; Restore">
+          <span class="nav-icon">💾</span>
+          <span class="nav-label">Backup &amp; Restore</span>
+        </button>
+        <button type="button" class="nav-item" data-view="storage" title="Storage Manager">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Storage Manager</span>
+        </button>
       </nav>
 
       <div class="sidebar-footer">
-        <button type="button" class="nav-item" id="navSettings" title="Web App Settings">
+        <button type="button" class="nav-item" id="navSettings" title="Settings &amp; Themes">
           <span class="nav-icon">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </span>
-          <span class="nav-label">Web App Settings</span>
+          <span class="nav-label">Settings &amp; Themes</span>
         </button>
       </div>
     </aside>
@@ -112,7 +160,7 @@
           <button type="button" class="icon-btn" id="shortcutsBtn" title="Keyboard Shortcuts" aria-label="Keyboard Shortcuts">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
           </button>
-          <button type="button" class="icon-btn" id="settingsBtn" title="Web App Settings" aria-label="Settings">
+          <button type="button" class="icon-btn" id="settingsBtn" title="Settings &amp; Themes" aria-label="Settings">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           </button>
           <button type="button" class="icon-btn" id="fullscreenBtn" title="Fullscreen (F11)" aria-label="Fullscreen">
@@ -128,6 +176,7 @@
       <!-- Main Content Container -->
       <main class="content-area">
         <div class="home-view" id="homeView"></div>
+        <div class="workspace-view" id="workspaceView"></div>
 
         <div class="viewer-wrap" id="viewerWrap">
           <div class="viewer-loader" id="viewerLoader">
@@ -166,196 +215,35 @@
     </div>
   </div>
 
-  <!-- Web App Settings Modal (6 Tabs) -->
-  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-label="Web App Settings">
-    <div class="modal" style="max-width:760px">
+  <!-- Settings & Theme Modal -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-label="Settings and Themes">
+    <div class="modal">
       <div class="modal-header">
-        <h2 class="modal-title">Web App Settings</h2>
+        <h2 class="modal-title">Settings &amp; Themes</h2>
         <button type="button" class="icon-btn" id="closeSettingsBtn" aria-label="Close Settings">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
-
-      <div class="settings-tabs" id="settingsTabs">
-        <button type="button" class="settings-tab-btn active" data-tab="themes">Themes &amp; Colors</button>
-        <button type="button" class="settings-tab-btn" data-tab="profile">Profile</button>
-        <button type="button" class="settings-tab-btn" data-tab="shortcuts">Shortcuts</button>
-        <button type="button" class="settings-tab-btn" data-tab="dashboard">Dashboard</button>
-        <button type="button" class="settings-tab-btn" data-tab="branding">Web App Profile</button>
-        <button type="button" class="settings-tab-btn" data-tab="uploads">Photo Upload</button>
-      </div>
-
       <div class="modal-body">
-        <!-- Tab 1: Themes & Category Colors -->
-        <div class="settings-pane active" data-pane="themes">
-          <h3 style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-muted)">Global Application Theme (5 Themes)</h3>
-          <p style="font-size:12px;color:var(--text-secondary);margin-top:3px">Themes apply only to the dashboard UI. Original HTML smartboards remain untouched.</p>
-          <div class="theme-grid" id="themeGrid"></div>
+        <h3 style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-muted)">Global Application Theme (5 Themes)</h3>
+        <p style="font-size:12px;color:var(--text-secondary);margin-top:3px">Themes apply only to the dashboard UI. Your original HTML lessons remain 100% untouched.</p>
+        <div class="theme-grid" id="themeGrid"></div>
 
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px">
-            <div>
-              <h3 style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-muted)">Category Folder Colors</h3>
-              <p style="font-size:12px;color:var(--text-secondary);margin-top:3px">Independent of global theme selection and saved in LocalStorage.</p>
-            </div>
-            <button type="button" class="btn-pill btn-secondary" id="resetColorsBtn">Reset Defaults</button>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px">
+          <div>
+            <h3 style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-muted)">Category Folder Colors</h3>
+            <p style="font-size:12px;color:var(--text-secondary);margin-top:3px">Independent of global theme selection and saved in LocalStorage.</p>
           </div>
-          <div class="cat-color-list" id="catColorList"></div>
+          <button type="button" class="btn-pill btn-secondary" id="resetColorsBtn">Reset Defaults</button>
         </div>
-
-        <!-- Tab 2: Profile -->
-        <div class="settings-pane" data-pane="profile">
-          <h3 style="font-size:14px;font-weight:700;">Instructor Profile</h3>
-          <div class="upload-row">
-            <div class="upload-preview-lg" id="profileAvatarPreview">MA</div>
-            <div style="display:flex;flex-direction:column;gap:6px">
-              <label class="btn-pill btn-secondary" style="cursor:pointer">
-                Change DP / Avatar
-                <input type="file" id="profileAvatarInput" accept="image/*" style="display:none" />
-              </label>
-              <button type="button" class="btn-pill btn-secondary" id="removeAvatarBtn">Remove DP</button>
-            </div>
-          </div>
-          <div class="form-grid">
-            <div class="form-field">
-              <label for="profName">Full Name</label>
-              <input type="text" class="form-input" id="profName" placeholder="Muhammed Adil MP" />
-            </div>
-            <div class="form-field">
-              <label for="profPhone">Phone Number</label>
-              <input type="tel" class="form-input" id="profPhone" placeholder="+91 ..." />
-            </div>
-            <div class="form-field">
-              <label for="profRole">Role / Title</label>
-              <input type="text" class="form-input" id="profRole" placeholder="Hardware Servicing Instructor" />
-            </div>
-            <div class="form-field">
-              <label for="profEmail">Email (Optional)</label>
-              <input type="email" class="form-input" id="profEmail" placeholder="name@example.com" />
-            </div>
-          </div>
-          <div class="form-field" style="margin-top:12px">
-            <label for="profBio">Notes / Bio</label>
-            <textarea class="form-textarea" id="profBio" placeholder="Academy name, batch info, or contact details..."></textarea>
-          </div>
-          <div style="margin-top:14px;display:flex;gap:8px">
-            <button type="button" class="btn-pill btn-tv" id="saveProfileBtn">Save Profile</button>
-          </div>
-          <div class="status-toast" id="profileStatus"></div>
-        </div>
-
-        <!-- Tab 3: Shortcuts (Edit & Add) -->
-        <div class="settings-pane" data-pane="shortcuts">
-          <div style="display:flex;align-items:center;justify-content:space-between">
-            <div>
-              <h3 style="font-size:14px;font-weight:700;">Keyboard Shortcuts (Add &amp; Edit)</h3>
-              <p style="font-size:12px;color:var(--text-secondary)">Edit existing shortcut keys or add custom shortcuts.</p>
-            </div>
-            <button type="button" class="btn-pill btn-secondary" id="resetShortcutsBtn">Reset Defaults</button>
-          </div>
-          <div class="shortcut-list" id="shortcutEditorList"></div>
-          <div class="form-grid" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border-subtle)">
-            <div class="form-field">
-              <label for="newScLabel">New Shortcut Label</label>
-              <input type="text" class="form-input" id="newScLabel" placeholder="e.g. Open Web App Settings" />
-            </div>
-            <div class="form-field">
-              <label for="newScAction">Action</label>
-              <select class="form-select" id="newScAction">
-                <option value="search">Open Search</option>
-                <option value="home">Dashboard Home</option>
-                <option value="toggleSidebar">Toggle Sidebar</option>
-                <option value="back">Previous Lesson</option>
-                <option value="forward">Next Lesson</option>
-                <option value="toggleTvMode">Toggle TV Mode</option>
-                <option value="openSettings">Open Settings</option>
-              </select>
-            </div>
-            <div class="form-field">
-              <label for="newScKeys">Key Combo</label>
-              <input type="text" class="form-input" id="newScKeys" placeholder="Ctrl+Shift+S" />
-            </div>
-          </div>
-          <div style="margin-top:12px">
-            <button type="button" class="btn-pill btn-tv" id="addShortcutBtn">+ Add Shortcut</button>
-          </div>
-          <div class="status-toast" id="shortcutStatus"></div>
-        </div>
-
-        <!-- Tab 4: Dashboard Home Customization -->
-        <div class="settings-pane" data-pane="dashboard">
-          <h3 style="font-size:14px;font-weight:700;">Dashboard Home Screen Editor</h3>
-          <p style="font-size:12px;color:var(--text-secondary)">Customize the hero badge, main title, and description shown on Dashboard Home.</p>
-          <div class="form-grid">
-            <div class="form-field">
-              <label for="dashBadge">Hero Badge Text</label>
-              <input type="text" class="form-input" id="dashBadge" />
-            </div>
-            <div class="form-field">
-              <label for="dashTitle">Home Heading Title</label>
-              <input type="text" class="form-input" id="dashTitle" />
-            </div>
-          </div>
-          <div class="form-field" style="margin-top:12px">
-            <label for="dashDesc">Home Description Text</label>
-            <textarea class="form-textarea" id="dashDesc"></textarea>
-          </div>
-          <div style="margin-top:14px;display:flex;gap:8px">
-            <button type="button" class="btn-pill btn-tv" id="saveDashboardBtn">Save Dashboard</button>
-            <button type="button" class="btn-pill btn-secondary" id="resetDashboardBtn">Reset Defaults</button>
-          </div>
-          <div class="status-toast" id="dashboardStatus"></div>
-        </div>
-
-        <!-- Tab 5: Web App Profile (Logo & Name) -->
-        <div class="settings-pane" data-pane="branding">
-          <h3 style="font-size:14px;font-weight:700;">Web App Profile (Logo &amp; Name)</h3>
-          <div class="upload-row">
-            <div class="upload-preview-lg" id="brandLogoPreview">TR</div>
-            <div style="display:flex;flex-direction:column;gap:6px">
-              <label class="btn-pill btn-secondary" style="cursor:pointer">
-                Upload App Logo
-                <input type="file" id="brandLogoInput" accept="image/*" style="display:none" />
-              </label>
-              <button type="button" class="btn-pill btn-secondary" id="removeBrandLogoBtn">Use Default TR Logo</button>
-            </div>
-          </div>
-          <div class="form-grid">
-            <div class="form-field">
-              <label for="brandNameInput">Application Name</label>
-              <input type="text" class="form-input" id="brandNameInput" />
-            </div>
-            <div class="form-field">
-              <label for="brandSubInput">Subtitle / Tagline</label>
-              <input type="text" class="form-input" id="brandSubInput" />
-            </div>
-          </div>
-          <div style="margin-top:14px">
-            <button type="button" class="btn-pill btn-tv" id="saveBrandingBtn">Save Web App Profile</button>
-          </div>
-          <div class="status-toast" id="brandingStatus"></div>
-        </div>
-
-        <!-- Tab 6: Desktop Photo Upload (Compressed) -->
-        <div class="settings-pane" data-pane="uploads">
-          <h3 style="font-size:14px;font-weight:700;">Desktop Photo Upload (Auto-Compressed)</h3>
-          <p style="font-size:12px;color:var(--text-secondary)">Photos from your desktop are automatically resized &amp; compressed (max 1024px, JPEG ~0.72) to fit comfortably inside browser LocalStorage.</p>
-          <div style="margin-top:12px;display:flex;gap:10px;align-items:center">
-            <label class="btn-pill btn-tv" style="cursor:pointer">
-              + Upload Photos from Desktop
-              <input type="file" id="desktopPhotoInput" accept="image/*" multiple style="display:none" />
-            </label>
-            <button type="button" class="btn-pill btn-secondary" id="clearPhotosBtn">Clear All Photos</button>
-          </div>
-          <div class="status-toast" id="photoStatus"></div>
-          <div class="photo-gallery-grid" id="settingsPhotoGrid"></div>
-        </div>
+        <div class="cat-color-list" id="catColorList"></div>
       </div>
     </div>
   </div>
 
   <!-- Keyboard Shortcuts Modal -->
   <div class="modal-backdrop" id="shortcutsModal" role="dialog" aria-modal="true" aria-label="Keyboard Shortcuts">
-    <div class="modal" style="max-width:520px">
+    <div class="modal" style="max-width:480px">
       <div class="modal-header">
         <h2 class="modal-title">Keyboard Shortcuts</h2>
         <button type="button" class="icon-btn" id="closeShortcutsBtn" aria-label="Close Shortcuts">
@@ -363,14 +251,42 @@
         </button>
       </div>
       <div class="modal-body">
-        <table class="shortcut-table" id="shortcutsReferenceTable"></table>
-        <div style="margin-top:14px;text-align:right">
-          <button type="button" class="btn-pill btn-secondary" id="editShortcutsFromModalBtn">Edit / Add Shortcuts</button>
-        </div>
+        <table class="shortcut-table">
+          <tr><td>Open Global Search</td><td><span class="kbd-key">Ctrl + K</span></td></tr>
+          <tr><td>Dashboard Home</td><td><span class="kbd-key">Ctrl + H</span></td></tr>
+          <tr><td>Collapse / Expand Sidebar</td><td><span class="kbd-key">Ctrl + B</span></td></tr>
+          <tr><td>Previous Lesson</td><td><span class="kbd-key">Alt + Left</span></td></tr>
+          <tr><td>Next Lesson</td><td><span class="kbd-key">Alt + Right</span></td></tr>
+          <tr><td>Browser Fullscreen</td><td><span class="kbd-key">F11</span></td></tr>
+          <tr><td>Exit Presentation / Modal</td><td><span class="kbd-key">Esc</span></td></tr>
+        </table>
       </div>
     </div>
   </div>
 
+  <!-- File Preview Modal -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-label="File Preview">
+    <div class="modal" style="max-width:860px">
+      <div class="modal-header">
+        <h2 class="modal-title" id="previewTitle">Preview</h2>
+        <button type="button" class="icon-btn" id="closePreviewBtn" aria-label="Close Preview">✕</button>
+      </div>
+      <div class="modal-body" id="previewBody"></div>
+    </div>
+  </div>
+  <script src="js/idb.js"></script>
+  <script src="js/activity.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/branding.js"></script>
+  <script src="js/dashboard-editor.js"></script>
+  <script src="js/shortcuts.js"></script>
+  <script src="js/folder-manager.js"></script>
+  <script src="js/file-manager.js"></script>
+  <script src="js/notepad.js"></script>
+  <script src="js/recycle-bin.js"></script>
+  <script src="js/storage-manager.js"></script>
+  <script src="js/github-sync.js"></script>
+  <script src="js/backup-restore.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/themes.js"></script>
   <script src="js/search.js"></script>
