@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight-black">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TECH RESCUE — Desktop Teaching Dashboard</title>
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Fixed Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <div class="brand" id="brandHome" title="TECH RESCUE Home">
+          <div class="brand-logo" aria-hidden="true">TR</div>
+          <div class="brand-text">
+            <span class="brand-name">TECH RESCUE</span>
+            <span class="brand-sub">Desktop Teaching Dashboard</span>
+          </div>
+        </div>
+        <button type="button" class="icon-btn collapse-btn" id="collapseBtn" title="Collapse Sidebar (Ctrl+B)" aria-label="Collapse Sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+      </div>
+
+      <button type="button" class="sidebar-expand-float" id="expandFloatBtn" title="Expand Sidebar (Ctrl+B)" aria-label="Expand Sidebar">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+
+      <div class="sidebar-search-wrap">
+        <button type="button" class="sidebar-search-btn" id="searchOpenBtn" title="Search Lessons (Ctrl+K)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="nav-label">Search lessons...</span>
+          <kbd>Ctrl+K</kbd>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" id="navHome" title="Dashboard Home (Ctrl+H)">
+          <span class="nav-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </span>
+          <span class="nav-label">Dashboard Home</span>
+        </button>
+
+        <button type="button" class="nav-item" id="navFavorites" title="Favorites">
+          <span class="nav-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </span>
+          <span class="nav-label">Favorites</span>
+          <span class="nav-badge" id="favCountBadge">0</span>
+        </button>
+
+        <button type="button" class="nav-item" id="navRecent" title="Recently Opened">
+          <span class="nav-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </span>
+          <span class="nav-label">Recently Opened</span>
+          <span class="nav-badge" id="recentCountBadge">0</span>
+        </button>
+
+        <div class="nav-section-title">Training Categories</div>
+        <div id="categoryNav"></div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="nav-item" id="navSettings" title="Settings &amp; Themes">
+          <span class="nav-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </span>
+          <span class="nav-label">Settings &amp; Themes</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <!-- Top Toolbar -->
+      <header class="toolbar">
+        <div class="toolbar-left">
+          <button type="button" class="icon-btn" id="backBtn" title="Back (Alt+Left)" disabled aria-label="Back">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="forwardBtn" title="Forward (Alt+Right)" disabled aria-label="Forward">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="homeBtn" title="Home (Ctrl+H)" aria-label="Home">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="reloadBtn" title="Reload Current Lesson" disabled aria-label="Reload">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          </button>
+          <div class="toolbar-divider"></div>
+          <div class="breadcrumb-area">
+            <div class="breadcrumb" id="breadcrumb"><span>Tech Rescue</span> / <span>Overview</span></div>
+            <div class="page-title" id="pageTitle">Dashboard Home</div>
+          </div>
+        </div>
+
+        <div class="toolbar-right">
+          <button type="button" class="icon-btn" id="favBtn" title="Toggle Favorite" disabled aria-label="Toggle Favorite">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="shortcutsBtn" title="Keyboard Shortcuts" aria-label="Keyboard Shortcuts">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="settingsBtn" title="Settings &amp; Themes" aria-label="Settings">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="fullscreenBtn" title="Fullscreen (F11)" aria-label="Fullscreen">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          </button>
+          <button type="button" class="btn-pill btn-tv" id="tvModeBtn" title="Enter TV Presentation Mode">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <span>TV Mode</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content Container -->
+      <main class="content-area">
+        <div class="home-view" id="homeView"></div>
+
+        <div class="viewer-wrap" id="viewerWrap">
+          <div class="viewer-loader" id="viewerLoader">
+            <div class="spinner"></div>
+            <span>Loading original Smartboard HTML...</span>
+          </div>
+          <div class="viewer-error" id="viewerError">
+            <h3>Lesson File Not Found</h3>
+            <p class="hero-desc">Could not load: <code id="errorFilePath"></code></p>
+            <button type="button" class="btn-pill btn-secondary" onclick="document.getElementById('homeBtn').click()">Return Home</button>
+          </div>
+          <iframe id="contentIframe" class="content-iframe" title="Tech Rescue Lesson Viewer" allowfullscreen></iframe>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Exit Pill for TV Presentation Mode -->
+  <button type="button" class="presentation-exit-pill" id="exitTvModeBtn" title="Exit TV Presentation Mode (Esc)">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    <span>Exit Presentation (Esc)</span>
+  </button>
+
+  <!-- Global Search Modal -->
+  <div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-label="Search Lessons">
+    <div class="modal search-modal">
+      <div class="search-input-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" class="search-input" id="searchInput" placeholder="Search by lesson title, category, or description..." autocomplete="off" />
+        <button type="button" class="icon-btn" id="searchClearBtn" title="Clear search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <button type="button" class="btn-pill btn-secondary" id="searchCloseBtn">Esc</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- Settings & Theme Modal -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-label="Settings and Themes">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">Settings &amp; Themes</h2>
+        <button type="button" class="icon-btn" id="closeSettingsBtn" aria-label="Close Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <h3 style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-muted)">Global Application Theme (5 Themes)</h3>
+        <p style="font-size:12px;color:var(--text-secondary);margin-top:3px">Themes apply only to the dashboard UI. Your original HTML lessons remain 100% untouched.</p>
+        <div class="theme-grid" id="themeGrid"></div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px">
+          <div>
+            <h3 style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-muted)">Category Folder Colors</h3>
+            <p style="font-size:12px;color:var(--text-secondary);margin-top:3px">Independent of global theme selection and saved in LocalStorage.</p>
+          </div>
+          <button type="button" class="btn-pill btn-secondary" id="resetColorsBtn">Reset Defaults</button>
+        </div>
+        <div class="cat-color-list" id="catColorList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div class="modal-backdrop" id="shortcutsModal" role="dialog" aria-modal="true" aria-label="Keyboard Shortcuts">
+    <div class="modal" style="max-width:480px">
+      <div class="modal-header">
+        <h2 class="modal-title">Keyboard Shortcuts</h2>
+        <button type="button" class="icon-btn" id="closeShortcutsBtn" aria-label="Close Shortcuts">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <table class="shortcut-table">
+          <tr><td>Open Global Search</td><td><span class="kbd-key">Ctrl + K</span></td></tr>
+          <tr><td>Dashboard Home</td><td><span class="kbd-key">Ctrl + H</span></td></tr>
+          <tr><td>Collapse / Expand Sidebar</td><td><span class="kbd-key">Ctrl + B</span></td></tr>
+          <tr><td>Previous Lesson</td><td><span class="kbd-key">Alt + Left</span></td></tr>
+          <tr><td>Next Lesson</td><td><span class="kbd-key">Alt + Right</span></td></tr>
+          <tr><td>Browser Fullscreen</td><td><span class="kbd-key">F11</span></td></tr>
+          <tr><td>Exit Presentation / Modal</td><td><span class="kbd-key">Esc</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/themes.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/presentation.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
